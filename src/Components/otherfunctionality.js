@@ -2,16 +2,17 @@ import { useState } from 'react';
 
 export const useTodoFunctions = () => {
   const [tasks, setTasks] = useState([]);
-  const [inputValue, setInputValue] = useState("");
   const [taskId, setTaskId] = useState(0);
   const [filter, setFilter] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Add a new task
-  const addTask = (text) => {
+  const addTask = (title, description) => {
     const newTask = {
       id: taskId,
-      text: text,
-      status: 'uncompleted', // Default status
+      title: String(title || '').trim(),
+      description: String(description || '').trim(),
+      status: 'uncompleted',
     };
     setTasks([...tasks, newTask]);
     setTaskId(taskId + 1);
@@ -35,27 +36,21 @@ export const useTodoFunctions = () => {
     );
   };
 
-  // Edit a task
-  const editTask = (id) => {
-    const task = tasks.find((task) => task.id === id);
-    const newText = prompt("Edit your task:", task.text);
-    if (newText !== null && newText.trim() !== "") {
-      setTasks(
-        tasks.map((task) => {
-          if (task.id === id) {
-            return { ...task, text: newText.trim() };
-          }
-          return task;
-        })
-      );
-    }
+  // Directly set task to completed/uncompleted via checkbox
+  const setTaskCompleted = (id, isCompleted) => {
+    setTasks(
+      tasks.map((task) => (task.id === id ? { ...task, status: isCompleted ? 'completed' : 'uncompleted' } : task))
+    );
+  };
+
+  // Update a task with new fields
+  const updateTask = (id, updates) => {
+    setTasks(tasks.map((t) => (t.id === id ? { ...t, ...updates } : t)));
   };
 
   // Delete a task
   const deleteTask = (id) => {
-    if (window.confirm("Are you sure you want to delete this task?")) {
-      setTasks(tasks.filter((task) => task.id !== id));
-    }
+    setTasks(tasks.filter((task) => task.id !== id));
   };
 
   // Filter tasks
@@ -64,36 +59,49 @@ export const useTodoFunctions = () => {
   };
 
   const getFilteredTasks = () => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const matchesSearch = (task) => {
+      if (!normalizedQuery) return true;
+      const title = (task.title || '').toLowerCase();
+      const description = (task.description || '').toLowerCase();
+      return title.includes(normalizedQuery) || description.includes(normalizedQuery);
+    };
+    let statusFiltered = tasks;
     switch (filter) {
       case 'completed':
-        return tasks.filter((task) => task.status === 'completed');
+        statusFiltered = tasks.filter((task) => task.status === 'completed');
+        break;
       case 'in-progress':
-        return tasks.filter((task) => task.status === 'in-progress');
+        statusFiltered = tasks.filter((task) => task.status === 'in-progress');
+        break;
       case 'uncompleted':
-        return tasks.filter((task) => task.status === 'uncompleted');
+        statusFiltered = tasks.filter((task) => task.status === 'uncompleted');
+        break;
       case 'all':
       default:
-        return tasks;
+        statusFiltered = tasks;
     }
+    return statusFiltered.filter(matchesSearch);
   };
 
   // Task statistics
   const completedTasks = tasks.filter((task) => task.status === 'completed').length;
-  const uncompletedTasks = tasks.filter((task) => task.status === 'uncompletedTasks').length
-const allTasks = tasks.filter((task) => task.status === 'allTasks').length
+  const uncompletedTasks = tasks.filter((task) => task.status === 'uncompleted').length;
+  const allTasks = tasks.length;
   return {
     tasks,
-    inputValue,
-    setInputValue,
     addTask,
     toggleComplete,
-    editTask,
+    setTaskCompleted,
+    editTask: updateTask, // backward-compatible alias
+    updateTask,
     deleteTask,
     handleFilterChange,
     getFilteredTasks,
     completedTasks,
     uncompletedTasks,
-  
     allTasks,
+    searchQuery,
+    setSearchQuery,
   };
 };

@@ -11,8 +11,6 @@ export const TodoList = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const {
     tasks,
-    inputValue,
-    setInputValue,
     addTask,
     toggleComplete,
     editTask,
@@ -20,29 +18,24 @@ export const TodoList = () => {
     handleFilterChange,
     getFilteredTasks,
     completedTasks,
+    searchQuery,
+    setSearchQuery,
+    setTaskCompleted,
   } = useTodoFunctions();
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const taskText = inputValue.trim();
-    if (taskText) {
-      addTask(taskText);
-      setInputValue("");
-    }
-  };
 
   return (
     <>
-      <Header isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+      {/* Tips and About moved to separate pages; header is rendered globally */}
       <Form
-        inputValue={inputValue}
-        setInputValue={setInputValue}
-        handleSubmit={handleSubmit}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        onAdd={addTask}
         onFilterChange={handleFilterChange}
       />
       <TaskList
         tasks={getFilteredTasks()}
         toggleComplete={toggleComplete}
+        setTaskCompleted={setTaskCompleted}
         editTask={editTask}
         deleteTask={deleteTask}
       />

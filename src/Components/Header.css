@@ -1,13 +1,50 @@
 
 /* header  */
 .header {
-  background: #73D1F0;
+  background: linear-gradient(120deg, #73D1F0, #5faefc, #3e8ef7);
+  background-size: 200% 200%;
   color: white;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
   position: sticky;
   top: 0;
   z-index: 1000;
   width: 100%;
+  transition: box-shadow 0.3s ease, background-position 0.6s ease;
+  animation: headerGradientShift 16s ease infinite;
+}
+.header-transparent {
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  backdrop-filter: saturate(1.2) blur(8px);
+  color: #0f172a;
+}
+
+.header-transparent .nav-link {
+  color: #0f172a;
+}
+
+.header-transparent .login-btn {
+  background: rgba(15, 23, 42, 0.06);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+.header-transparent .nav-link:after {
+  background: #0f172a;
+}
+
+.header-transparent .menu-toggle span {
+  background: #0f172a;
+}
+
+.header-transparent .logo h2 {
+  background: none;
+  -webkit-text-fill-color: initial;
+  color: #0f172a;
+}
+
+.header:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  background-position: 100% 50%;
 }
 
 .header-container {
@@ -103,6 +140,13 @@
   background: white;
   border-radius: 2px;
   transition: all 0.3s ease;
+}
+
+.menu-toggle:hover span:nth-child(1) {
+  transform: translateY(1px);
+}
+.menu-toggle:hover span:nth-child(3) {
+  transform: translateY(-1px);
 }
 
 /* Todo App Styles */
@@ -258,6 +302,18 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes headerGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
   }
 }
 
