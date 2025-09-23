@@ -22,7 +22,7 @@ export const Header = ({ isMenuOpen, setIsMenuOpen }) => {
     <div className={`header ${isScrolled ? "header-transparent" : ""}`}>
       <div className="header-container">
         <div style={{ display: "flex", alignItems: "center", padding: "1px", }}>
-        <img   src={TodoLogo} alt="Todo Logo" style={{ height: "50px" }} />
+        <img   src={TodoLogo} alt="Todo Logo" style={{ height: "35px" }} />
         </div>
         <div className="logo">
           <h2>Manage Your Works Here</h2>

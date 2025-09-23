@@ -1,22 +1,32 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Filter } from './filter.js';
 
 export const Form = ({ searchQuery, setSearchQuery, onAdd, onFilterChange }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [searchError, setSearchError] = useState("");
+  const [addError, setAddError] = useState("");
+  const titleInputRef = useRef(null);
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => {
     setIsModalOpen(false);
     setTitle("");
     setDescription("");
+    setAddError("");
   };
 
   const handleAdd = () => {
     const trimmedTitle = title.trim();
     const trimmedDescription = description.trim();
-    if (!trimmedTitle) return;
+    if (!trimmedTitle) {
+      setAddError('Please enter a task title');
+      if (titleInputRef.current) {
+        titleInputRef.current.focus();
+      }
+      return;
+    }
     onAdd(trimmedTitle, trimmedDescription);
     closeModal();
   };
@@ -33,7 +43,17 @@ export const Form = ({ searchQuery, setSearchQuery, onAdd, onFilterChange }) => 
             className="Todo-input"
             placeholder="Search by title or description..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => { setSearchQuery(e.target.value); if (e.target.value.trim()) setSearchError(""); }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                if (!searchQuery.trim()) {
+                  e.preventDefault();
+                  setSearchError('Please enter something');
+                } else {
+                  setSearchError("");
+                }
+              }
+            }}
             style={{
               height: '44px',
               padding: '0 14px 0 36px',
@@ -44,6 +64,9 @@ export const Form = ({ searchQuery, setSearchQuery, onAdd, onFilterChange }) => 
               fontSize: '14px'
             }}
           />
+          {searchError ? (
+            <div style={{ color: '#dc2626', fontSize: 12, marginTop: 6 }}>Please enter something</div>
+          ) : null}
         </div>
         <button
           type="button"
@@ -83,9 +106,13 @@ export const Form = ({ searchQuery, setSearchQuery, onAdd, onFilterChange }) => 
                 type="text"
                 placeholder="Task title"
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={(e) => { setTitle(e.target.value); if (e.target.value.trim()) setAddError(""); }}
+                ref={titleInputRef}
                 style={{ padding: '8px', border: '1px solid #ccc', borderRadius: '6px' }}
               />
+              {addError ? (
+                <div style={{ color: '#dc2626', fontSize: 12 }}>Please enter a task title</div>
+              ) : null}
               <textarea
                 placeholder="Task description (optional)"
                 value={description}

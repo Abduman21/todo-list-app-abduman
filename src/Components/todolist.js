@@ -1,14 +1,11 @@
-import React, { useState } from "react";
-import { Header } from "./header.js";
+import React from "react";
 import { Form } from "./form.js";
 import { TaskList } from "./tasklist.js";
 import { useTodoFunctions } from "./otherfunctionality.js";
 import { Footer } from "./footer.js";
-import "./Header.css";
 import "./Filter.css";
 
 export const TodoList = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const {
     tasks,
     addTask,
@@ -25,7 +22,6 @@ export const TodoList = () => {
 
   return (
     <>
-      {/* Tips and About moved to separate pages; header is rendered globally */}
       <Form
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}

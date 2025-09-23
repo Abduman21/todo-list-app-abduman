@@ -15,7 +15,7 @@ export const useTodoFunctions = () => {
       status: 'uncompleted',
     };
     setTasks([...tasks, newTask]);
-    setTaskId(taskId + 1);
+    setTaskId(taskId + 1); 
   };
 
   // Toggle task status: uncompleted -> in-progress -> completed -> uncompleted
